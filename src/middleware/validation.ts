@@ -4,72 +4,72 @@ import { Request, Response, NextFunction } from 'express';
 export const validateCreateTodo = [
   body('text')
     .isString()
-    .withMessage('Текст должен быть строкой')
+    .withMessage('Text must be a string')
     .trim()
     .isLength({ min: 1, max: 500 })
-    .withMessage('Текст должен содержать от 1 до 500 символов')
+    .withMessage('Text must contain 1 to 500 characters')
     .escape(),
 
   body('priority')
     .optional()
     .isIn(['low', 'medium', 'high'])
-    .withMessage('Приоритет должен быть low, medium или high')
+    .withMessage('Priority must be low, medium or high')
 ];
 
 export const validateUpdateTodo = [
   body('text')
     .optional()
     .isString()
-    .withMessage('Текст должен быть строкой')
+    .withMessage('Text must be a string')
     .trim()
     .isLength({ min: 1, max: 500 })
-    .withMessage('Текст должен содержать от 1 до 500 символов')
+    .withMessage('Text must contain 1 to 500 characters')
     .escape(),
 
   body('completed')
     .optional()
     .isBoolean()
-    .withMessage('Поле completed должно быть булевым значением'),
+    .withMessage('Completed field must be a boolean value'),
 
   body('priority')
     .optional()
     .isIn(['low', 'medium', 'high'])
-    .withMessage('Приоритет должен быть low, medium или high')
+    .withMessage('Priority must be low, medium or high')
 ];
 
 export const validateTodoId = [
   param('id')
     .isInt({ min: 1 })
-    .withMessage('ID должен быть положительным целым числом')
+    .withMessage('ID must be a positive integer')
 ];
 
 export const validateTodoQuery = [
   query('page')
     .optional()
     .isInt({ min: 1 })
-    .withMessage('Страница должна быть положительным целым числом'),
+    .withMessage('Page must be a positive integer'),
 
   query('limit')
     .optional()
     .isInt({ min: 1, max: 100 })
-    .withMessage('Лимит должен быть от 1 до 100'),
+    .withMessage('Limit must be between 1 and 100'),
 
   query('completed')
     .optional()
     .isBoolean()
-    .withMessage('Параметр completed должен быть true или false'),
+    .withMessage('Completed parameter must be true or false'),
 
   query('priority')
     .optional()
     .isIn(['low', 'medium', 'high'])
-    .withMessage('Приоритет должен быть low, medium или high'),
+    .withMessage('Priority must be low, medium or high'),
 
   query('search')
     .optional()
     .isString()
     .trim()
     .isLength({ max: 100 })
-    .withMessage('Поисковый запрос не может превышать 100 символов')
+    .withMessage('Search query cannot exceed 100 characters')
     .escape()
 ];
 
@@ -83,7 +83,7 @@ export const handleValidationErrors = (
   if (!errors.isEmpty()) {
     return res.status(400).json({
       success: false,
-      error: 'Ошибка валидации',
+      error: 'Validation error',
       details: errors.array().map((error: any) => ({
         field: error.type === 'field' ? error.path : 'unknown',
         message: error.msg,

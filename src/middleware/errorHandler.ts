@@ -10,7 +10,7 @@ export const errorHandler = (
   res: Response,
   next: NextFunction
 ) => {
-  console.error('Произошла ошибка:', {
+  console.error('An error occurred:', {
     message: error.message,
     stack: error.stack,
     url: req.originalUrl,
@@ -19,20 +19,20 @@ export const errorHandler = (
   });
 
   let statusCode = error.statusCode || 500;
-  let message = error.message || 'Внутренняя ошибка сервера';
+  let message = error.message || 'Internal server error';
 
   if (error.name === 'ValidationError') {
     statusCode = 400;
-    message = 'Ошибка валидации';
+    message = 'Validation error';
   }
 
   if (error.name === 'CastError') {
     statusCode = 400;
-    message = 'Неверный формат ID';
+    message = 'Invalid ID format';
   }
 
   if (statusCode === 500 && process.env.NODE_ENV === 'production') {
-    message = 'Внутренняя ошибка сервера';
+    message = 'Internal server error';
   }
 
   res.status(statusCode).json({
@@ -47,7 +47,7 @@ export const errorHandler = (
 export const notFoundHandler = (req: Request, res: Response) => {
   res.status(404).json({
     success: false,
-    error: 'Маршрут не найден',
-    message: `Не удается выполнить ${req.method} ${req.originalUrl}`
+    error: 'Route not found',
+    message: `Cannot ${req.method} ${req.originalUrl}`
   });
 };
